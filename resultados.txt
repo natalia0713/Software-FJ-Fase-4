@@ -1,0 +1,18 @@
+01 Cliente válido: OK - Cliente C1: Ana Pérez
+02 Correo inválido: ERROR CONTROLADO - Correo inválido
+03 Cliente duplicado: ERROR CONTROLADO - Código duplicado
+04 Sala válida: OK - Sala S1
+05 Equipo válido: OK - Equipo E1
+06 Asesoría válida: OK - Asesoría A1
+07 Tarifa inválida: ERROR CONTROLADO - Tarifa: valor fuera de rango
+08 Reserva sala: OK - Reserva R1: Confirmada, costo $64,260.00
+09 Sala ocupada: ERROR CONTROLADO - Servicio no disponible
+10 Duración inválida: ERROR CONTROLADO - Horas: debe ser numérico
+11 Reserva equipo: OK - Reserva R4: Confirmada, costo $65,000.00
+12 Cancelación: OK - Reserva R1: Cancelada, costo $64,260.00
+13 Cancelación repetida: ERROR CONTROLADO - Reserva ya cancelada
+14 Reserva asesoría: OK - Reserva R5: Confirmada, costo $110,000.00
+15 Descuento inválido: ERROR CONTROLADO - Porcentaje superior a 100
+16 Parámetro faltante: ERROR CONTROLADO - Cliente.__init__() missing 1 required positional argument: 'correo'
+17 Nueva reserva sala: OK - Reserva R7: Confirmada, costo $30,000.00
+Pruebas con resultado esperado: 17/17

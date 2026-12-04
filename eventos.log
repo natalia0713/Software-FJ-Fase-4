@@ -1,0 +1,151 @@
+2026-12-04 14:48:47,147 INFO 01 Cliente válido: operación correcta
+2026-12-04 14:48:47,147 INFO Fin de operación: 01 Cliente válido
+2026-12-04 14:48:47,147 ERROR 02 Correo inválido: Correo inválido
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ/software_fj.py", line 201, in ejecutar
+    resultado = operacion()
+  File "/mnt/data/Software_FJ/software_fj.py", line 217, in <lambda>
+    ('02 Correo inválido', lambda: s.cliente('C2', 'Luis', 'incorrecto'), False),
+                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 176, in cliente
+    return self._agregar(self.__clientes, Cliente(*datos))
+                                          ~~~~~~~^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 49, in __init__
+    raise DatosInvalidos('Correo inválido')
+DatosInvalidos: Correo inválido
+2026-12-04 14:48:47,148 INFO Fin de operación: 02 Correo inválido
+2026-12-04 14:48:47,148 ERROR 03 Cliente duplicado: Código duplicado
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ/software_fj.py", line 201, in ejecutar
+    resultado = operacion()
+  File "/mnt/data/Software_FJ/software_fj.py", line 218, in <lambda>
+    ('03 Cliente duplicado', lambda: s.cliente('C1', 'Luis', 'luis@example.com'), False),
+                                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 176, in cliente
+    return self._agregar(self.__clientes, Cliente(*datos))
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 171, in _agregar
+    raise DatosInvalidos('Código duplicado')
+DatosInvalidos: Código duplicado
+2026-12-04 14:48:47,148 INFO Fin de operación: 03 Cliente duplicado
+2026-12-04 14:48:47,148 INFO 04 Sala válida: operación correcta
+2026-12-04 14:48:47,148 INFO Fin de operación: 04 Sala válida
+2026-12-04 14:48:47,148 INFO 05 Equipo válido: operación correcta
+2026-12-04 14:48:47,148 INFO Fin de operación: 05 Equipo válido
+2026-12-04 14:48:47,148 INFO 06 Asesoría válida: operación correcta
+2026-12-04 14:48:47,148 INFO Fin de operación: 06 Asesoría válida
+2026-12-04 14:48:47,148 ERROR 07 Tarifa inválida: Tarifa: valor fuera de rango
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ/software_fj.py", line 201, in ejecutar
+    resultado = operacion()
+  File "/mnt/data/Software_FJ/software_fj.py", line 222, in <lambda>
+    ('07 Tarifa inválida', lambda: s.servicio(Sala, 'S2', -100), False),
+                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 179, in servicio
+    return self._agregar(self.__servicios, tipo(*datos))
+                                           ~~~~^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 59, in __init__
+    self._tarifa = numero(tarifa, 'Tarifa', 0.01)
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 26, in numero
+    raise DatosInvalidos(f'{nombre}: valor fuera de rango')
+DatosInvalidos: Tarifa: valor fuera de rango
+2026-12-04 14:48:47,149 INFO Fin de operación: 07 Tarifa inválida
+2026-12-04 14:48:47,149 INFO 08 Reserva sala: operación correcta
+2026-12-04 14:48:47,149 INFO Fin de operación: 08 Reserva sala
+2026-12-04 14:48:47,149 ERROR 09 Sala ocupada: Servicio no disponible
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ/software_fj.py", line 201, in ejecutar
+    resultado = operacion()
+  File "/mnt/data/Software_FJ/software_fj.py", line 224, in <lambda>
+    ('09 Sala ocupada', lambda: s.reservar('R2', 'C1', 'S1', 1), False),
+                                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 191, in reservar
+    resultado = r.confirmar(impuesto, descuento)
+  File "/mnt/data/Software_FJ/software_fj.py", line 147, in confirmar
+    self._servicio.ocupar()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 68, in ocupar
+    raise OperacionNoPermitida('Servicio no disponible')
+OperacionNoPermitida: Servicio no disponible
+2026-12-04 14:48:47,149 INFO Fin de operación: 09 Sala ocupada
+2026-12-04 14:48:47,149 ERROR 10 Duración inválida: Horas: debe ser numérico
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ/software_fj.py", line 22, in numero
+    resultado = float(valor)
+ValueError: could not convert string to float: 'abc'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ/software_fj.py", line 201, in ejecutar
+    resultado = operacion()
+  File "/mnt/data/Software_FJ/software_fj.py", line 225, in <lambda>
+    ('10 Duración inválida', lambda: s.reservar('R3', 'C1', 'E1', 'abc'), False),
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 190, in reservar
+    r = Reserva(codigo, self._buscar(self.__clientes, cliente), self._buscar(self.__servicios, servicio), horas)
+  File "/mnt/data/Software_FJ/software_fj.py", line 136, in __init__
+    self._duracion = servicio.validar(duracion)
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 108, in validar
+    h = numero(duracion, 'Horas', 1)
+  File "/mnt/data/Software_FJ/software_fj.py", line 24, in numero
+    raise DatosInvalidos(f'{nombre}: debe ser numérico') from error
+DatosInvalidos: Horas: debe ser numérico
+2026-12-04 14:48:47,150 INFO Fin de operación: 10 Duración inválida
+2026-12-04 14:48:47,150 INFO 11 Reserva equipo: operación correcta
+2026-12-04 14:48:47,150 INFO Fin de operación: 11 Reserva equipo
+2026-12-04 14:48:47,150 INFO 12 Cancelación: operación correcta
+2026-12-04 14:48:47,150 INFO Fin de operación: 12 Cancelación
+2026-12-04 14:48:47,150 ERROR 13 Cancelación repetida: Reserva ya cancelada
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ/software_fj.py", line 201, in ejecutar
+    resultado = operacion()
+  File "/mnt/data/Software_FJ/software_fj.py", line 228, in <lambda>
+    ('13 Cancelación repetida', lambda: s.cancelar('R1'), False),
+                                        ~~~~~~~~~~^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 196, in cancelar
+    return self._buscar(self.__reservas, codigo).cancelar()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 154, in cancelar
+    raise OperacionNoPermitida('Reserva ya cancelada')
+OperacionNoPermitida: Reserva ya cancelada
+2026-12-04 14:48:47,150 INFO Fin de operación: 13 Cancelación repetida
+2026-12-04 14:48:47,150 INFO 14 Reserva asesoría: operación correcta
+2026-12-04 14:48:47,150 INFO Fin de operación: 14 Reserva asesoría
+2026-12-04 14:48:47,150 ERROR 15 Descuento inválido: Porcentaje superior a 100
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ/software_fj.py", line 201, in ejecutar
+    resultado = operacion()
+  File "/mnt/data/Software_FJ/software_fj.py", line 230, in <lambda>
+    ('15 Descuento inválido', lambda: s.reservar('R6', 'C1', 'S1', 1, 0, 120), False),
+                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 191, in reservar
+    resultado = r.confirmar(impuesto, descuento)
+  File "/mnt/data/Software_FJ/software_fj.py", line 146, in confirmar
+    costo = self.procesar(impuesto, descuento)
+  File "/mnt/data/Software_FJ/software_fj.py", line 143, in procesar
+    return self._servicio.calcular_costo(self._duracion, impuesto, descuento)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 101, in calcular_costo
+    return self._total(self.validar(duracion)*self._tarifa, impuesto, descuento)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 87, in _total
+    raise DatosInvalidos('Porcentaje superior a 100')
+DatosInvalidos: Porcentaje superior a 100
+2026-12-04 14:48:47,151 INFO Fin de operación: 15 Descuento inválido
+2026-12-04 14:48:47,151 ERROR 16 Parámetro faltante: Cliente.__init__() missing 1 required positional argument: 'correo'
+Traceback (most recent call last):
+  File "/mnt/data/Software_FJ/software_fj.py", line 201, in ejecutar
+    resultado = operacion()
+  File "/mnt/data/Software_FJ/software_fj.py", line 231, in <lambda>
+    ('16 Parámetro faltante', lambda: s.cliente('C3', 'Eva'), False),
+                                      ~~~~~~~~~^^^^^^^^^^^^^
+  File "/mnt/data/Software_FJ/software_fj.py", line 176, in cliente
+    return self._agregar(self.__clientes, Cliente(*datos))
+                                          ~~~~~~~^^^^^^^^
+TypeError: Cliente.__init__() missing 1 required positional argument: 'correo'
+2026-12-04 14:48:47,151 INFO Fin de operación: 16 Parámetro faltante
+2026-12-04 14:48:47,151 INFO 17 Nueva reserva sala: operación correcta
+2026-12-04 14:48:47,151 INFO Fin de operación: 17 Nueva reserva sala
